@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tirada de dados</title>
+
+    <link rel="stylesheet" href="css/vehiculos.css">
+    <link rel="stylesheet" href="css/dados.css">
+</head>
+
+<body>
+    <main class="dice-app">
+        <header class="topbar">
+            <div class="titulo-bloque">
+                <div class="eyebrow">¡SUERTE EN LA PARTIDA!</div>
+                <h1>Tirada de dados</h1>
+                <p>Lanza, deja que ruede y descubre el resultado.</p>
+            </div>
+
+            <a href="contador.html" class="volver-btn">Volver al marcador</a>
+        </header>
+
+        <section class="day-section dice-section" aria-labelledby="diceTitle">
+            <div class="section-title">
+                <div>
+                    <span class="section-label">ELIGE TU TIRADA</span>
+                    <h2 id="diceTitle">¿Qué quieres lanzar?</h2>
+                </div>
+            </div>
+
+            <div class="dice-buttons">
+                <button class="dice-button coin-button" type="button" data-sides="2" data-kind="coin">
+                    <span class="dice-button-icon" aria-hidden="true">◉</span>
+                    <span class="dice-button-name">Cara o cruz</span>
+                    <span class="dice-button-detail">Moneda</span>
+                </button>
+                <button class="dice-button d6-button" type="button" data-sides="6" data-kind="die">
+                    <span class="dice-button-icon" aria-hidden="true">⚄</span>
+                    <span class="dice-button-name">Dado de 6</span>
+                    <span class="dice-button-detail">D6</span>
+                </button>
+                <button class="dice-button d8-button" type="button" data-sides="8" data-kind="die">
+                    <span class="dice-button-icon" aria-hidden="true">✦</span>
+                    <span class="dice-button-name">Dado de 8</span>
+                    <span class="dice-button-detail">D8</span>
+                </button>
+                <button class="dice-button d12-button" type="button" data-sides="12" data-kind="die">
+                    <span class="dice-button-icon" aria-hidden="true">✹</span>
+                    <span class="dice-button-name">Dado de 12</span>
+                    <span class="dice-button-detail">D12</span>
+                </button>
+            </div>
+
+            <form id="customDiceForm" class="custom-dice-form">
+                <label for="customSides">¿Cuántas caras tendrá tu dado?</label>
+                <div class="custom-dice-controls">
+                    <input
+                        id="customSides"
+                        name="sides"
+                        type="number"
+                        min="2"
+                        max="1000"
+                        step="1"
+                        value="20"
+                        required
+                    >
+                    <button class="custom-roll-button" type="submit">Lanzar dado</button>
+                </div>
+                <small>Elige un número entero entre 2 y 1000.</small>
+            </form>
+
+            <div class="roll-heading">
+                <div>
+                    <span class="section-label">RESULTADOS</span>
+                    <p id="rollStatus" class="roll-status" role="status" aria-live="polite">Pulsa un botón para lanzar.</p>
+                </div>
+                <button id="clearRollsButton" class="clear-rolls-button" type="button" disabled>
+                    Limpiar
+                </button>
+            </div>
+
+            <div id="rollBoard" class="roll-board" aria-label="Zona de dados lanzados"></div>
+        </section>
+    </main>
+
+    <script src="js/dados.js"></script>
+</body>
+</html>
